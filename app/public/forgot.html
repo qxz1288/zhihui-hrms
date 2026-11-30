@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>忘记密码 · 智汇人事</title>
+  <meta name="description" content="通过工号与身份证号验证身份，重设智汇人事登录密码。">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/auth.css">
+  <link rel="stylesheet" href="/css/forgot.css">
+</head>
+<body class="forgot-page">
+  <main class="fg-shell">
+    <section class="fg-aside" aria-label="智汇人事">
+      <div class="fg-glow" aria-hidden="true"></div>
+      <header class="fg-brand">
+        <span class="fg-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12.4 3.2c-.5 5.2-3.1 9.9-8 13.6"/><path d="M8.6 9.9c1.8 3.4 5 6 9.6 7.3"/></svg>
+        </span>
+        <span class="fg-word"><b>智汇人事</b><small>ZHI HUI HRMS</small></span>
+      </header>
+
+      <div class="fg-aside-main">
+        <p class="fg-eyebrow"><span>Account Recovery</span><span class="fg-mono">ZH / 02</span></p>
+        <h1>找回<br>你的工作台<span>.</span></h1>
+        <p class="fg-lede">用工号与身份证号验证身份，设置新密码后即可重新登录。整个过程不需要联系管理员。</p>
+        <ol class="fg-points">
+          <li><b>01</b><span>验证工号与身份证号</span></li>
+          <li><b>02</b><span>设置新的登录密码</span></li>
+          <li><b>03</b><span>返回登录，自动进入工作台</span></li>
+        </ol>
+      </div>
+
+      <footer class="fg-aside-foot">
+        <span>智汇科技 · 人力资源数字化</span>
+        <span class="fg-status"><i aria-hidden="true"></i>认证服务运行中</span>
+      </footer>
+    </section>
+
+    <section class="fg-main">
+      <div class="fg-card">
+        <div class="fg-steps" aria-label="步骤">
+          <span class="is-on" id="step-tag-1">01 · 验证身份</span>
+          <i aria-hidden="true"></i>
+          <span id="step-tag-2">02 · 设置新密码</span>
+        </div>
+
+        <div id="step-1">
+          <header class="fg-head">
+            <p class="fg-eyebrow fg-eyebrow-dark">Verify Identity</p>
+            <h2>验证身份</h2>
+            <p>请输入账号绑定的工号与身份证号，验证通过后即可重设密码。</p>
+          </header>
+
+          <form id="verify-form" class="fg-form" novalidate>
+            <div class="fg-field">
+              <label for="empno">工号</label>
+              <input id="empno" name="empno" type="text" autocomplete="off" placeholder="如 ZH0012" spellcheck="false" required>
+            </div>
+            <div class="fg-field">
+              <label for="idcard">身份证号</label>
+              <input id="idcard" name="idcard" type="text" autocomplete="off" placeholder="账号绑定的身份证号" spellcheck="false" required>
+            </div>
+            <div class="fg-alert" id="verify-alert" role="alert" hidden></div>
+            <button class="fg-btn" id="verify-btn" type="submit">
+              <span id="verify-label">验证身份</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="m13.5 6.5 5.5 5.5-5.5 5.5"/></svg>
+            </button>
+          </form>
+
+          <p class="fg-hint">演示账号：陈屿 · 工号 <code>ZH0012</code> · 身份证 <code>110101199212120041</code></p>
+          <a class="fg-back" href="/login">← 返回登录</a>
+        </div>
+
+        <div id="step-2" hidden>
+          <header class="fg-head">
+            <p class="fg-eyebrow fg-eyebrow-dark">New Password</p>
+            <h2>设置新密码</h2>
+            <p id="who-line">身份已验证，请设置新的登录密码。</p>
+          </header>
+
+          <form id="reset-form" class="fg-form" novalidate>
+            <div class="fg-field">
+              <label for="password">新密码</label>
+              <input id="password" name="password" type="password" autocomplete="new-password" placeholder="至少 8 位，同时包含字母和数字" required>
+            </div>
+            <div class="fg-field">
+              <label for="password2">确认新密码</label>
+              <input id="password2" name="password2" type="password" autocomplete="new-password" placeholder="再次输入新密码" required>
+            </div>
+            <div class="fg-alert" id="reset-alert" role="alert" hidden></div>
+            <button class="fg-btn" id="reset-btn" type="submit">
+              <span id="reset-label">保存新密码</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15"/><path d="m13.5 6.5 5.5 5.5-5.5 5.5"/></svg>
+            </button>
+          </form>
+
+          <button class="fg-back fg-back-btn" id="back-btn" type="button">← 重新验证</button>
+        </div>
+
+        <div id="done" hidden>
+          <div class="fg-done-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L19.5 7"/></svg>
+          </div>
+          <h2>密码已重设</h2>
+          <p class="fg-done-copy">新密码已生效，原登录会话已全部退出。请使用新密码重新登录。</p>
+          <a class="fg-btn fg-btn-link" href="/login">去登录</a>
+        </div>
+      </div>
+
+      <p class="fg-foot">© 2026 智汇科技 · 仅限内部授权人员使用</p>
+    </section>
+  </main>
+
+  <script src="/js/auth-client.js"></script>
+  <script src="/js/forgot.js"></script>
+</body>
+</html>

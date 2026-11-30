@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课程内容示例</title>
+<style>
+  :root { --ink:#12211b; --jade:#0f7a5c; --paper:#f7f4ea; --line:#e2ddcd; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+  .slide { min-height:100vh; padding:46px 8vw; display:flex; flex-direction:column; justify-content:center; }
+  .eyebrow { font-size:10px; letter-spacing:.24em; color:var(--jade); text-transform:uppercase; }
+  h1 { margin:12px 0 8px; font-size:30px; letter-spacing:-.01em; }
+  .sub { color:#6e7a74; font-size:13px; }
+  .grid { display:grid; grid-template-columns:1.15fr .85fr; gap:26px; margin-top:32px; align-items:start; }
+  .panel { background:#fffdf6; border:1px solid var(--line); border-radius:14px; padding:22px 24px; }
+  .panel h2 { margin:0 0 12px; font-size:15px; }
+  .panel li { margin:9px 0; font-size:13px; line-height:1.7; color:#43524b; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:999px; background:#e8f1ec; color:var(--jade); font-size:11px; }
+  .quote { margin-top:18px; padding:14px 16px; border-left:3px solid var(--jade); background:#f0f5f1; color:#4c5b54; font-size:12px; line-height:1.8; }
+  .foot { margin-top:26px; font-size:11px; color:#8b948f; }
+  @media (max-width:760px){ .grid{grid-template-columns:1fr} .slide{padding:34px 20px} h1{font-size:23px} }
+</style>
+</head>
+<body>
+<main class="slide">
+  <div class="eyebrow">Course Sample · 课程内容</div>
+  <h1>把知识变成可执行的动作</h1>
+  <p class="sub">这是培训课程内容页示例。正式使用时，把课程创建时的链接替换为你的视频、录播或文档地址即可。</p>
+  <div class="grid">
+    <section class="panel">
+      <h2>本节要点</h2>
+      <ul>
+        <li>明确课程目标：学完后能完成一件具体的业务动作。</li>
+        <li>拆成 3–5 个短段落，每段只解决一个问题。</li>
+        <li>用真实案例说明“怎么做”，而不是只讲概念。</li>
+        <li>结尾给出检查清单，方便学员回到岗位自检。</li>
+      </ul>
+      <div class="quote">支持的内容形式：MP4 视频直链、YouTube / Bilibili / Vimeo 视频页、内部文档或课程页面地址。新建或编辑课程时填入链接，员工点击课程卡片即可进入播放页。</div>
+    </section>
+    <aside class="panel">
+      <h2>讲师提示</h2>
+      <p><span class="badge">建议 15–25 分钟</span></p>
+      <p style="font-size:13px;line-height:1.8;color:#43524b">如果使用外部视频，请确认链接允许嵌入播放；不支持嵌入的站点会自动提供“在新标签打开”入口。</p>
+      <p style="font-size:13px;line-height:1.8;color:#43524b">培训负责人可以在课程卡片上看到报名人数与容量，用于安排场地。</p>
+    </aside>
+  </div>
+  <div class="foot">聚才林 · 数智人事 DEMO · 课程内容示例页</div>
+</main>
+</body>
+</html>

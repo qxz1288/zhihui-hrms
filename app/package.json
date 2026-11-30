@@ -1,0 +1,27 @@
+{
+  "name": "zhihui-auth",
+  "version": "1.0.0",
+  "private": true,
+  "description": "统一建号 / 邮箱与账号双入口登录 / 运维与总经理二级密码",
+  "main": "server/index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.5"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node test/auth.test.js && node test/channels.test.js && node test/employee.test.js && node test/manager.test.js && node test/hr.test.js && node test/hr-lifecycle.test.js && node test/org-admin.test.js && node test/leave-config.test.js && node test/ops.test.js && node test/ops-access.test.js && node test/org.test.js && node test/ai.test.js && node test/gm.test.js && node test/notice.test.js && node test/talent-recruitment.test.js && node test/talent-probation.test.js && node test/talent-contract.test.js && node test/talent-establishment.test.js && node test/talent-batch-contract.test.js && node test/talent-pool.test.js && node test/talent-benefits.test.js && node test/talent-report.test.js && node test/reporting.test.js && node test/tasks.test.js",
+    "check-mail": "node scripts/send-test-mail.js"
+  },
+  "keywords": [
+    "hrms",
+    "auth",
+    "verification-code"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "nodemailer": "^10.5.0",
+    "xlsx": "^0.18.5"
+  }
+}

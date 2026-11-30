@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>系统总体结构</title>
+<style>
+  :root{ --ink:#1c2b26; --jade:#0c6e5c; --cream:#f4f1e8; --gold:#c99a5b; --line:#d8d2c4; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{ width:1240px; padding:26px 30px 30px; background:#ffffff; color:var(--ink);
+        font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif; }
+  .layer{ display:grid; grid-template-columns:96px 1fr; gap:16px; align-items:stretch; }
+  .tag{ display:flex; align-items:center; justify-content:center; border-radius:10px;
+        background:var(--cream); border:1px solid var(--line); color:#5c6a63; font-size:14px;
+        letter-spacing:2px; writing-mode:vertical-rl; text-orientation:upright; padding:12px 0; }
+  .body{ display:flex; flex-direction:column; gap:10px; justify-content:center; }
+  .row{ display:flex; gap:10px; }
+  .box{ flex:1; border:1.2px solid #b9c6c0; border-radius:10px; background:#fff; padding:12px 14px;
+        font-size:15px; line-height:1.45; text-align:center; }
+  .box b{ display:block; font-size:15.5px; font-weight:600; }
+  .box small{ display:block; margin-top:3px; font-size:12.5px; color:#6d7a74; }
+  .box.role{ background:#fbfaf6; border-color:#d6cfc0; font-size:14px; padding:9px 6px; }
+  .box.view{ background:#f2f7f4; border-color:#a9c3b8; }
+  .box.gateway{ background:var(--jade); border-color:var(--jade); color:#f6f2e7; font-size:15px; }
+  .box.gateway small{ color:#cfe0d8; }
+  .box.svc{ background:#fdfaf3; border-color:#dcc79f; }
+  .box.data{ background:#f7f5ef; border-color:#cfc7b4; }
+  .arrow{ display:flex; align-items:center; justify-content:center; height:20px; color:#9aa79f; font-size:13px; }
+  .arrow::before{ content:""; width:1.4px; height:14px; background:#c2ccc6; margin-right:8px; }
+  .arrow::after{ content:"▼"; font-size:9px; color:#c2ccc6; }
+  .stack{ display:flex; flex-direction:column; gap:6px; }
+</style>
+</head>
+<body>
+  <div class="layer">
+    <div class="tag">用户层</div>
+    <div class="body">
+      <div class="row">
+        <div class="box role">普通员工<small>仅本人数据</small></div>
+        <div class="box role">部门经理<small>本部门及以下</small></div>
+        <div class="box role">人事经理<small>全公司人事</small></div>
+        <div class="box role">财务经理<small>考勤与薪资</small></div>
+        <div class="box role">总经理<small>全部只读</small></div>
+        <div class="box role">系统管理员<small>系统配置</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow"></div>
+
+  <div class="layer">
+    <div class="tag">表现层</div>
+    <div class="body">
+      <div class="row">
+        <div class="box view"><b>登录 / 忘记密码</b><small>入口页、验证码与二次验证</small></div>
+        <div class="box view"><b>员工自助工作台</b><small>打卡、考勤、请假、薪资、公告</small></div>
+        <div class="box view"><b>管理与决策工作台</b><small>人事、财务、经理、总经理视图</small></div>
+        <div class="box view"><b>运维控制台</b><small>账号、角色菜单、日志与审计</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow"></div>
+
+  <div class="layer">
+    <div class="tag">接口层</div>
+    <div class="body">
+      <div class="row">
+        <div class="box gateway"><b>统一 HTTP 路由与鉴权中间件</b>
+          <small>会话 Cookie 校验 · 角色与数据范围过滤 · 二级密码 · 登录限流与锁定 · 统一错误码</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow"></div>
+
+  <div class="layer">
+    <div class="tag">业务层</div>
+    <div class="body">
+      <div class="row">
+        <div class="box svc"><b>认证与账号</b><small>登录、改密、会话</small></div>
+        <div class="box svc"><b>员工与组织</b><small>档案、合同、异动</small></div>
+        <div class="box svc"><b>考勤与请假</b><small>打卡、申诉、两级审批</small></div>
+        <div class="box svc"><b>薪资核算</b><small>标准、核算、发放</small></div>
+      </div>
+      <div class="row">
+        <div class="box svc"><b>招聘与入职</b><small>需求、面试、Offer</small></div>
+        <div class="box svc"><b>报表与驾驶舱</b><small>统计、经济报告</small></div>
+        <div class="box svc"><b>公告与培训</b><small>公告、课程、报名</small></div>
+        <div class="box svc"><b>AI 助手</b><small>规则问答、数据查询</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow"></div>
+
+  <div class="layer">
+    <div class="tag">数据层</div>
+    <div class="body">
+      <div class="row">
+        <div class="box data"><b>SQLite 业务库</b><small>users、employees、attendance_records、leave_applies、salary_records 等 44 张表</small></div>
+        <div class="box data"><b>文件与导入导出</b><small>Excel 员工名册、工资表、合同文本</small></div>
+        <div class="box data"><b>审计日志</b><small>操作日志、登录事件、薪资查看留痕</small></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

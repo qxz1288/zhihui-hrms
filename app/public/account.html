@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>我的账户 · 智汇人事</title>
+  <meta name="description" content="查看智汇人事账号信息与会话状态。">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L19.5 7"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9.5 20.5H5.2a1.7 1.7 0 0 1-1.7-1.7V5.2a1.7 1.7 0 0 1 1.7-1.7h4.3"/><path d="M16 16.5 20.5 12 16 7.5"/><path d="M20.5 12H9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.4c0 4.4-3 7.6-7 9.4-4-1.8-7-5-7-9.4V6z"/><path d="m9 12 2.1 2.1L15.4 10"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13.5 6.5 5.5 5.5-5.5 5.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9.2" cy="8.4" r="3.2"/><path d="M3 20c0-3.2 2.8-5.2 6.2-5.2s6.2 2 6.2 5.2"/><path d="M15.4 5.6a3.2 3.2 0 0 1 0 6"/><path d="M17 14.8c2.4.5 4 2.3 4 5.2"/></symbol>
+  </svg>
+
+  <div class="account">
+    <header class="acct-top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12.4 3.2c-.5 5.2-3.1 9.9-8 13.6"/><path d="M8.6 9.9c1.8 3.4 5 6 9.6 7.3"/></svg>
+      </span>
+      <span class="brand-word"><b>智汇人事</b><small>ZHI HUI HRMS</small></span>
+      <span class="spacer"></span>
+      <span class="acct-status" id="acct-status">会话校验中</span>
+      <button type="button" class="btn-ghost" id="btn-logout">
+        <svg class="ico" aria-hidden="true"><use href="#i-logout"></use></svg>退出登录
+      </button>
+    </header>
+
+    <main class="acct-main">
+      <div class="acct-loading" id="acct-loading">
+        <span class="spinner" aria-hidden="true"></span>
+        <span>正在验证登录状态…</span>
+      </div>
+
+      <section class="acct-card" id="acct-card" hidden aria-labelledby="acct-name">
+        <span class="acct-success">
+          <svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg>已安全登录
+        </span>
+
+        <div class="acct-ident">
+          <div class="avatar" id="avatar">·</div>
+          <div>
+            <h1 class="acct-name" id="acct-name">—</h1>
+            <p class="acct-sub">
+              <span class="pill is-jade" id="acct-role">—</span>
+              <span id="acct-id" class="mono">ID —</span>
+            </p>
+          </div>
+        </div>
+
+        <dl class="kv">
+          <div class="kv-row"><dt>登录名</dt><dd id="kv-username" class="mono">—</dd></div>
+          <div class="kv-row"><dt>账号类型</dt><dd id="kv-role-text">—</dd></div>
+          <div class="kv-row"><dt>登录方式</dt><dd id="kv-method">—</dd></div>
+          <div class="kv-row"><dt>账号状态</dt><dd id="kv-status">—</dd></div>
+          <div class="kv-row"><dt>创建时间</dt><dd id="kv-created">—</dd></div>
+          <div class="kv-row"><dt>最近登录</dt><dd id="kv-login">—</dd></div>
+          <div class="kv-row"><dt>会话方式</dt><dd>HttpOnly Cookie · 7 天有效</dd></div>
+        </dl>
+
+        <div class="alert is-info" id="acct-alert" hidden></div>
+
+        <div class="acct-actions">
+          <a class="btn-solid" href="/app">
+            <svg class="ico" aria-hidden="true"><use href="#i-arrow-right"></use></svg>进入员工工作台
+          </a>
+          <a class="btn-ghost" href="/accounts" id="btn-accounts" hidden>
+            <svg class="ico" aria-hidden="true"><use href="#i-users"></use></svg>账号管理
+          </a>
+          <button type="button" class="btn-ghost" id="btn-login-other">使用其他账号登录</button>
+        </div>
+
+        <p class="acct-note">
+          工作台已接入本次登录会话，菜单与数据范围随账号角色变化；
+          考勤、请假、薪资等页面当前使用内置演示数据，接入后端接口后可直接替换数据源。
+        </p>
+      </section>
+    </main>
+
+    <footer class="acct-foot">© 2026 智汇科技 · 智汇人事认证服务</footer>
+  </div>
+
+  <script src="/js/auth-client.js"></script>
+  <script src="/js/account.js"></script>
+</body>
+</html>

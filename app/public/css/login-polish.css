@@ -1,0 +1,104 @@
+/* 登录页视觉增强：只做叠加，不改动 auth.css / login.css 的结构规则 */
+body.login-v2 {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(28, 107, 87, 0.08) 0%, transparent 52%),
+    radial-gradient(90% 80% at 0% 100%, rgba(217, 164, 91, 0.1) 0%, transparent 56%),
+    #f4f1e7;
+}
+
+body.login-v2 .form-side {
+  background: linear-gradient(180deg, rgba(250, 248, 241, 0.92) 0%, rgba(240, 236, 225, 0.92) 100%);
+}
+
+body.login-v2 .auth-card {
+  border-radius: 22px;
+  border: 1px solid rgba(18, 40, 34, 0.09);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 36px 90px -52px rgba(9, 26, 21, 0.55),
+    0 10px 28px -18px rgba(9, 26, 21, 0.25);
+}
+
+body.login-v2 .card-strip {
+  border-radius: 22px 22px 0 0;
+}
+
+body.login-v2 .card-body {
+  padding-top: clamp(26px, 3.2vw, 38px);
+}
+
+body.login-v2 .card-head h2 {
+  letter-spacing: -0.02em;
+}
+
+body.login-v2 .card-head .sub {
+  line-height: 1.7;
+}
+
+body.login-v2 .field > label {
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+body.login-v2 .control {
+  border-radius: 12px;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+body.login-v2 .control:focus-within {
+  border-color: #1c6b57;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(28, 107, 87, 0.1);
+}
+
+body.login-v2 .btn-primary {
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0d5a48 0%, #17806a 100%);
+  box-shadow: 0 14px 30px -18px rgba(13, 90, 72, 0.85);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+body.login-v2 .btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: saturate(1.08);
+  box-shadow: 0 18px 34px -18px rgba(13, 90, 72, 0.9);
+}
+
+body.login-v2 .btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+body.login-v2 .forgot-line {
+  margin-top: 10px;
+  text-align: right;
+}
+
+body.login-v2 .forgot-line .link-btn {
+  color: #146a55;
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(20, 106, 85, 0.28);
+  padding-bottom: 1px;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+body.login-v2 .forgot-line .link-btn:hover {
+  color: #0d4f40;
+  border-color: rgba(13, 79, 64, 0.6);
+}
+
+body.login-v2 .card-foot {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(18, 40, 34, 0.08);
+}
+
+body.login-v2 .auth-help .mono {
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 760px) {
+  body.login-v2 .auth-card {
+    border-radius: 18px;
+  }
+}

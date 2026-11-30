@@ -1,0 +1,48 @@
+# ── 依赖 / 缓存 ──────────────────────────────────────────
+node_modules/
+.npm-cache/
+.npm/
+*.tsbuildinfo
+
+# ── 本地配置与密钥（样例文件除外）────────────────────────
+.env
+.env.local
+.env.*.local
+!/.env.example
+!**/.env.example
+data/
+*.db
+*.db-shm
+*.db-wal
+.secret
+*.pem
+*.key
+
+# ── 运行时产物 ──────────────────────────────────────────
+uploads/
+*.log
+logs/
+coverage/
+dist/
+build/
+.cache/
+
+# ── 本地工具 / Agent 临时目录 ────────────────────────────
+.dsh/
+.dsh-tmp/
+**/.dsh/
+**/.dsh-tmp/
+.chrome-profile*/
+.edge-profile*/
+.cp-dbg/
+**/.chrome-profile*/
+**/.edge-profile*/
+**/.cp-dbg/
+
+# ── 操作系统 / 编辑器 ───────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp

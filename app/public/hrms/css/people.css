@@ -1,0 +1,111 @@
+/* people.css — 排班 / 绩效 / 培训 / 账号 */
+.ppl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 22px; flex-wrap: wrap; }
+.ppl-head h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: -.01em; color: var(--ink, #10233d); }
+.ppl-head p { margin: 0; color: var(--muted, #6b7d92); font-size: 13px; }
+.ppl-head .ppl-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.ppl-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.ppl-kpi { padding: 16px 18px; border: 1px solid var(--line, #e3eaf3); border-radius: 12px; background: #fff; }
+.ppl-kpi small { display: block; color: var(--muted, #6b7d92); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+.ppl-kpi b { display: block; margin-top: 6px; font-size: 24px; font-family: Bahnschrift, "Segoe UI", sans-serif; color: var(--ink, #10233d); }
+.ppl-kpi em { font-style: normal; font-size: 12px; color: var(--muted, #6b7d92); margin-left: 4px; }
+.ppl-card { border: 1px solid var(--line, #e3eaf3); border-radius: 14px; background: #fff; overflow: hidden; }
+.ppl-card + .ppl-card { margin-top: 16px; }
+.ppl-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 18px; border-bottom: 1px solid var(--line, #e3eaf3); }
+.ppl-card-head b { font-size: 14px; color: var(--ink, #10233d); }
+.ppl-card-head span { font-size: 12px; color: var(--muted, #6b7d92); }
+.ppl-card-body { padding: 16px 18px; }
+.ppl-empty { padding: 44px 20px; text-align: center; color: var(--muted, #6b7d92); font-size: 13px; }
+
+/* 排班 */
+.sch-scroll { overflow: auto; max-height: 560px; }
+.sch-table { border-collapse: separate; border-spacing: 0; min-width: 100%; font-size: 11px; }
+.sch-table th, .sch-table td { border-bottom: 1px solid var(--line, #eef3f8); padding: 0; }
+.sch-table th { position: sticky; top: 0; z-index: 3; background: #f7fafd; color: #64798f; font-weight: 600; height: 34px; }
+.sch-table th.sch-name, .sch-table td.sch-name { position: sticky; left: 0; z-index: 2; background: #fff; min-width: 148px; padding: 8px 12px; text-align: left; border-right: 1px solid var(--line, #eef3f8); }
+.sch-table th.sch-name { z-index: 4; background: #f7fafd; }
+.sch-table th.day { min-width: 34px; width: 34px; font-weight: 500; font-size: 10px; }
+.sch-table th.day.weekend { color: #b0713b; }
+.sch-name b { display: block; font-size: 12px; color: var(--ink, #10233d); }
+.sch-name small { display: block; color: #8294a8; font-size: 10px; margin-top: 2px; }
+.sch-cell { width: 100%; height: 32px; border: 0; border-left: 1px solid #f1f5fa; background: #fff; font-size: 10px; color: #4c6076; cursor: pointer; transition: background .12s; }
+.sch-cell:hover { background: #f2f7ff; }
+.sch-cell.is-weekend { background: #fbfcfe; }
+.sch-cell.s-rest { color: #9aa8b8; }
+.sch-cell.s-early { background: #e9f7f4; color: #0c6e5c; }
+.sch-cell.s-late { background: #f1edfb; color: #5a4a8f; }
+.sch-cell.s-day { background: #eaf1ff; color: #2f5db3; }
+.sch-cell.s-off { background: #fdf4e7; color: #99631f; }
+.sch-cell.s-annual { background: #e9f5ea; color: #3f7a45; }
+.sch-legend { display: flex; gap: 12px; flex-wrap: wrap; padding: 10px 18px; border-top: 1px solid var(--line, #eef3f8); font-size: 11px; color: #6b7d92; }
+.sch-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 5px; }
+
+/* 培训 */
+.tr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tr-course { padding: 14px 16px; border: 1px solid var(--line, #e3eaf3); border-radius: 12px; background: #fbfdff; }
+.tr-course b { display: block; font-size: 13px; color: var(--ink, #10233d); }
+.tr-course p { margin: 6px 0 0; color: #6b7d92; font-size: 12px; line-height: 1.5; }
+.tr-course .tr-meta { display: flex; gap: 8px; margin-top: 10px; font-size: 11px; color: #8294a8; }
+.tr-course.is-playable { cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s; }
+.tr-course.is-playable:hover { border-color: #b9d2ea; box-shadow: 0 8px 20px rgba(30, 70, 120, .10); transform: translateY(-1px); }
+.tr-course .tr-foot { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #edf2f9; font-size: 11px; color: #8294a8; }
+.tr-course .tr-count { color: #2f5db3; font-weight: 600; }
+.tr-course .tr-play { margin-left: auto; color: #0b7a5c; font-weight: 600; }
+.tr-course .tr-noplay { margin-left: auto; color: #a7b4c4; }
+.tr-session { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-bottom: 1px solid #f1f5fa; }
+.tr-session:last-child { border-bottom: 0; }
+.tr-date { width: 64px; flex: 0 0 64px; text-align: center; padding: 7px 4px; background: #eef4ff; border-radius: 10px; color: #2f5db3; }
+.tr-date b { display: block; font-size: 15px; font-family: Bahnschrift, sans-serif; }
+.tr-date small { font-size: 10px; }
+.tr-main { flex: 1; min-width: 0; }
+.tr-main b { display: block; font-size: 13px; color: var(--ink, #10233d); }
+.tr-main small { display: block; color: #6b7d92; font-size: 11px; margin-top: 3px; }
+.tr-right { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+
+/* 绩效 */
+.pf-goal { display: grid; grid-template-columns: minmax(0, 1fr) 120px 90px; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid #f1f5fa; }
+.pf-goal:last-child { border-bottom: 0; }
+.pf-goal b { display: block; font-size: 13px; color: var(--ink, #10233d); }
+.pf-goal small { color: #8294a8; font-size: 11px; }
+.pf-bar { height: 7px; border-radius: 99px; background: #edf2f8; overflow: hidden; }
+.pf-bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #2f6bff, #3fb6a8); }
+.pf-num { font-family: Bahnschrift, sans-serif; font-size: 13px; color: #2f5db3; text-align: right; }
+.pf-member { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f1f5fa; }
+.pf-member:last-child { border-bottom: 0; }
+.pf-member .pf-info { flex: 1; min-width: 0; }
+.pf-member .pf-info b { font-size: 12px; color: var(--ink, #10233d); }
+.pf-member .pf-info small { display: block; color: #8294a8; font-size: 11px; }
+.pf-review { font-size: 11px; color: #0c6e5c; background: #e9f6f1; padding: 3px 8px; border-radius: 99px; }
+
+/* 账号 */
+.acc-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.acc-table th { text-align: left; padding: 9px 10px; background: #f7fafd; color: #64798f; font-weight: 600; font-size: 11px; }
+.acc-table td { padding: 10px; border-bottom: 1px solid #f1f5fa; color: #33475d; }
+.acc-role { display: inline-block; padding: 2px 8px; border-radius: 99px; font-size: 10px; background: #eef4ff; color: #2f5db3; }
+.acc-role.FINANCE { background: #e9f7f4; color: #0c6e5c; }
+.acc-role.HR { background: #fff4e6; color: #96631f; }
+.acc-role.ADMIN { background: #f1edfb; color: #5a4a8f; }
+.acc-role.GM { background: #fdeceb; color: #a54434; }
+
+/* 弹窗表单 */
+.ppl-form { display: grid; gap: 12px; }
+.ppl-form label { display: block; font-size: 11px; color: #64798f; margin-bottom: 5px; letter-spacing: .04em; }
+.ppl-form .inp, .ppl-form select, .ppl-form textarea { width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid #dbe5f0; border-radius: 8px; font: inherit; font-size: 13px; background: #fff; color: #1c334d; }
+.ppl-form textarea { min-height: 72px; resize: vertical; }
+.ppl-form .hint { margin: 0; font-size: 11px; color: #8294a8; }
+.ppl-form .form-err { margin: 0; font-size: 12px; color: #b4432f; }
+.ppl-form .ppl-file {
+  width: 100%; box-sizing: border-box; padding: 10px;
+  border: 1px dashed #b9cddd; border-radius: 8px; background: #f8fbfd;
+  font: inherit; font-size: 12px; color: #51687f; cursor: pointer;
+}
+.ppl-form .ppl-file:hover { border-color: #2f6bff; background: #f2f7ff; }
+
+@media (max-width: 1280px) {
+  .tr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ppl-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .tr-grid { grid-template-columns: 1fr; }
+  .pf-goal { grid-template-columns: minmax(0, 1fr); }
+  .pf-num { text-align: left; }
+}

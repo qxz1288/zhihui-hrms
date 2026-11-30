@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>登录 · 智汇人事</title>
+  <meta name="description" content="智汇人事内部系统登录：使用人事创建的账号与密码登录，系统自动进入对应工作台。">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/auth.css">
+  <link rel="stylesheet" href="/css/login.css">
+  <link rel="stylesheet" href="/css/login-polish.css">
+</head>
+<body class="login-v2">
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5 12 13l8.5-5.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10.5" rx="2.2"/><path d="M8 10V7.2a4 4 0 0 1 8 0V10"/><path d="M12 14.2v2.4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5c0-3.8 3.4-6.1 7.5-6.1s7.5 2.3 7.5 6.1"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3.2" y="7.4" width="17.6" height="12.4" rx="2.4"/><path d="M9 7.4V6.2A2.2 2.2 0 0 1 11.2 4h1.6A2.2 2.2 0 0 1 15 6.2v1.2"/><path d="M3.4 12.6h17.2"/><path d="M10.2 12.6v1.8h3.6v-1.8"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.2 19 6v5.4c0 4.4-3 7.6-7 9.4-4-1.8-7-5-7-9.4V6z"/><path d="m9 12 2.1 2.1L15.4 10"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V9.5"/><path d="M10 20V4.5"/><path d="M16 20v-7"/><path d="M3 20h18"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15"/><path d="m13.5 6.5 5.5 5.5-5.5 5.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5L19.5 7"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.4v5.4"/><path d="M12 16.6v.1"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6.4 12 6.4 21.5 12 21.5 12 18 17.6 12 17.6 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M4 4.5 20 20"/><path d="M9.8 6.9A9.9 9.9 0 0 1 12 6.6c6 0 9.5 5.4 9.5 5.4a16 16 0 0 1-3.2 3.7"/><path d="M6.6 8.3A16 16 0 0 0 2.5 12S6 17.4 12 17.4a10 10 0 0 0 4-.8"/><path d="M9.5 10.4a3 3 0 0 0 4.2 4.2"/></symbol>
+  </svg>
+
+  <main class="auth">
+    <section class="brand-side" aria-label="智汇人事">
+      <div class="stage" aria-hidden="true"></div>
+
+      <div class="dial-wrap" aria-hidden="true">
+        <div class="dial-ticks"></div>
+        <svg class="dial" viewBox="0 0 600 600" focusable="false">
+          <defs>
+            <path id="dial-ring-path" d="M300,300 m0,-252 a252,252 0 1,1 0,504 a252,252 0 1,1 0,-504"></path>
+          </defs>
+          <circle class="dial-line" cx="300" cy="300" r="252"></circle>
+          <circle class="dial-line dial-line-soft" cx="300" cy="300" r="214"></circle>
+          <circle class="dial-line dial-line-soft" cx="300" cy="300" r="124"></circle>
+          <g class="dial-text">
+            <text>
+              <textPath href="#dial-ring-path" startOffset="0">PEOPLE OPERATIONS · ZHI HUI HRMS · ATTENDANCE · LEAVE · PAYROLL · ORGANIZATION · </textPath>
+            </text>
+          </g>
+          <g class="dial-cross">
+            <path d="M300 62v22M300 516v22M62 300h22M516 300h22"></path>
+          </g>
+        </svg>
+        <span class="dial-label">SHIFT 09—18</span>
+      </div>
+
+      <header class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12.4 3.2c-.5 5.2-3.1 9.9-8 13.6"/><path d="M8.6 9.9c1.8 3.4 5 6 9.6 7.3"/></svg>
+        </span>
+        <span class="brand-word"><b>智汇人事</b><small>ZHI HUI HRMS</small></span>
+        <span class="brand-tag">INTERNAL · 内部系统</span>
+      </header>
+
+      <div class="brand-main">
+        <p class="eyebrow"><span>People Operations</span><span class="eyebrow-date" id="today-stamp">2026.11.13</span></p>
+
+        <h1 class="display">
+          <span class="display-line"><span>把人的事，</span></span>
+          <span class="display-line"><span>做清楚<em>。</em></span></span>
+        </h1>
+
+        <p class="brand-lede">从入职到离职，从考勤到薪酬，一处入口看清组织运转的每个节点。</p>
+
+        <p class="swap-line">
+          让
+          <span class="swap" aria-hidden="true">
+            <b class="is-on">考勤</b><b>请假</b><b>薪酬</b><b>组织</b>
+          </span>
+          <span class="sr-only">考勤、请假、薪酬与组织</span>
+          有据可查。
+        </p>
+
+        <ol class="brand-features">
+          <li>
+            <span class="idx">01</span>
+            <div><b>员工档案</b><small>一处维护，全链同步</small></div>
+          </li>
+          <li>
+            <span class="idx">02</span>
+            <div><b>考勤与审批</b><small>两级流转，节点可追</small></div>
+          </li>
+          <li>
+            <span class="idx">03</span>
+            <div><b>薪酬与报表</b><small>口径统一，随时可核</small></div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="shift" aria-hidden="true">
+        <div class="shift-head">
+          <span class="mono">今日工作时段 · 09:00—18:00</span>
+          <span class="shift-clock mono" id="live-clock">--:--:--</span>
+          <span class="shift-state" id="shift-state">进行中</span>
+        </div>
+        <div class="shift-track" id="shift-track">
+          <i class="shift-fill" id="shift-fill"></i>
+          <span class="shift-mark" id="shift-mark"></span>
+          <span class="shift-tick" data-at="0"><i></i><small>09</small></span>
+          <span class="shift-tick" data-at="33.333"><i></i><small>12</small></span>
+          <span class="shift-tick" data-at="66.666"><i></i><small>15</small></span>
+          <span class="shift-tick" data-at="100"><i></i><small>18</small></span>
+        </div>
+      </div>
+
+      <footer class="brand-foot">
+        <span>智汇科技 · 人力资源数字化</span>
+        <span class="status"><i aria-hidden="true"></i>认证服务运行中</span>
+      </footer>
+    </section>
+
+    <section class="form-side">
+      <div class="form-rail" aria-hidden="true"><span>SECURE ACCESS</span><i></i><span>ZH · 2026</span></div>
+
+      <div class="mobile-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12.4 3.2c-.5 5.2-3.1 9.9-8 13.6"/><path d="M8.6 9.9c1.8 3.4 5 6 9.6 7.3"/></svg>
+        </span>
+        <span class="brand-word"><b>智汇人事</b><small>ZHI HUI HRMS</small></span>
+      </div>
+
+      <div class="auth-card">
+        <div class="card-strip">
+          <span class="strip-dot" aria-hidden="true"></span>
+          <span>工作台入口</span>
+          <span class="strip-sep" aria-hidden="true"></span>
+          <span class="mono">SIGN IN</span>
+          <span class="strip-right mono">ZH / 01</span>
+        </div>
+
+        <div class="card-body">
+          <header class="card-head">
+            <p class="eyebrow">Account Access</p>
+            <h2>欢迎回来<span class="end-dot">.</span></h2>
+            <p class="sub">用账号和密码登录，系统会自动进入与你身份对应的工作台。</p>
+          </header>
+
+          <form id="login-form" class="form" novalidate>
+            <div class="field">
+              <label for="username">账号</label>
+              <div class="control">
+                <svg class="ico lead" aria-hidden="true"><use href="#i-user"></use></svg>
+                <input class="inp" id="username" name="username" type="text" autocomplete="username" placeholder="输入账号，如 hr / manager / chen" spellcheck="false" required>
+              </div>
+              <p class="field-hint">账号由人事创建；登录后自动进入对应身份的工作台。</p>
+              <p class="field-error" id="err-username" hidden></p>
+            </div>
+
+            <div class="field" id="password-field">
+              <label for="password">密码</label>
+              <div class="control">
+                <svg class="ico lead" aria-hidden="true"><use href="#i-lock"></use></svg>
+                <input class="inp has-peek" id="password" name="password" type="password" autocomplete="current-password" placeholder="输入登录密码" required>
+                <button type="button" class="peek" id="peek" aria-label="显示密码" aria-pressed="false">
+                  <svg class="ico" id="peek-icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+                </button>
+              </div>
+              <p class="field-error" id="err-password" hidden></p>
+              <p class="forgot-line"><a class="link-btn" id="forgot-link" href="/forgot">忘记密码</a></p>
+            </div>
+
+            <div class="field second-field" id="second-field" hidden>
+              <label for="second-password">二级密码 <span class="label-note">该账号需要二次校验</span></label>
+              <div class="control">
+                <svg class="ico lead" aria-hidden="true"><use href="#i-shield"></use></svg>
+                <input class="inp" id="second-password" name="secondPassword" type="password" autocomplete="off" placeholder="输入二级密码">
+              </div>
+              <p class="field-hint">运维与总经理账号需要二级密码；首次登录出现提示后填写。</p>
+              <p class="field-error" id="err-secondPassword" hidden></p>
+            </div>
+
+            <div class="alert" id="form-alert" role="alert" hidden></div>
+
+            <button class="btn-primary" id="submit" type="submit">
+              <span class="btn-label" id="submit-label">登录</span>
+              <span class="btn-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow-right"></use></svg></span>
+            </button>
+          </form>
+
+          <div class="card-foot">
+            <p class="auth-foot">还没有账号？请联系人事经理创建，创建时设置部门与身份。</p>
+            <p class="auth-help">遇到问题？联系系统管理员 · <span class="mono">it@zhihui.com</span></p>
+            <noscript><p class="noscript">登录需要启用 JavaScript，请在浏览器设置中开启后刷新页面。</p></noscript>
+          </div>
+        </div>
+      </div>
+
+      <footer class="form-foot"><span>© 2026 智汇科技</span><span>仅限内部授权人员使用</span></footer>
+    </section>
+  </main>
+
+  <script src="/js/auth-client.js"></script>
+  <script src="/js/login.js"></script>
+  <script src="/js/login-fx.js"></script>
+</body>
+</html>
